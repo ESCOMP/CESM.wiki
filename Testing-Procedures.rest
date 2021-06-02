@@ -1,67 +1,120 @@
+===================================
+ CESM Component Testing Procedures
+===================================
+   
 .. sectnum::
 
 .. contents::
 
-======================
- Purpose of this page
-======================
+Purpose of this page
+====================
 
-This page gives a brief overview of the testing procedures for each component / repository that makes up CESM. The audience is CESM software engineers who are familiar with CESM / CIME system testing in general, but who need to run testing on a component that they do not regularly work with.
+This page provides links to documentation describing the testing procedures for each component / repository that makes up CESM (or in some cases this page may provide this documentation directly). The audience is CESM software engineers who are familiar with CESM / CIME system testing in general, but who need to run testing on a component that they do not regularly work with.
 
 Many components have different testing procedures that are run depending on what has changed. This page is not meant to be exhaustive, but rather is meant to capture the most common testing procedures – e.g., procedures that should cover about 90% of cases.
 
-==========
- Template
-==========
+Information that should be included in each component's documentation
+=====================================================================
 
-[This section provides a template that can be copied to provide a starting point for the documentation of a given component's testing procedure. Replace "Template" above with the component's name. Any text in brackets – like this overview text – should be removed from the final version.]
+Components can organize their documentation in whatever way they wish. However, they should aim to include at least the following information. Ideally, the documentation's organization will allow readers to quickly find these pieces of information. The goal is to make it relatively easy for CESM software engineers to run the testing for a different component when the need arises; needing to spend an hour reading through documentation defeats that goal.
 
-Repository location
-===================
+Brief summary of the testing, merging and tagging process
+---------------------------------------------------------
 
-[This should give the GitHub URL of the repository. This is assumed to be the location into which a Pull Request should be opened.]
+Give a very brief overview of the testing, merging and tagging process for this component. Some example questions to cover are:
+
+* Is it expected that an issue is opened for every planned change?
+  
+* Is there a ChangeLog entry for each merge to the main branch?
 
 How to checkout the code for testing
-====================================
+------------------------------------
 
-[Does this component support a standalone checkout for testing, or does it need to be checked out in the context of CESM or some other "umbrella" repository? If the latter, describe how to determine a reasonable version of the umbrella repository to use for testing – and in particular, how to determine what versions will have baselines available for system tests of the component.]
+Does this component support a standalone checkout for testing, or does it need to be checked out in the context of CESM or some other "umbrella" repository? If the latter, describe how to determine a reasonable version of the umbrella repository to use for testing – and in particular, how to determine what versions will have baselines available for system tests of the component.
 
 Test commands to run
-====================
+--------------------
 
-[Give details of the *exact* test commands to run to achieve full system testing, and on what machine(s). As noted above, this does not need to exhaustively cover all possible testing scenarios. Rather, it is meant to cover the typical cases – say, the common 90% of scenarios. The testing commands should be detailed enough that someone can essentially copy and paste the commands into a terminal (replacing some placeholder text, e.g., for the baseline tag name to be used for comparison.]
+Give details of the *exact* test commands to run to achieve full system testing, and on what machine(s). This does not need to exhaustively cover all possible testing scenarios. Rather, it is meant to cover the typical cases – say, the common 90% of scenarios. The testing commands should be detailed enough that someone can essentially copy and paste the commands into a terminal (replacing some placeholder text, e.g., for the baseline tag name to be used for comparison). Different components have different procedures for how to kick off their test suites – for example, whether a separate ``create_test`` invocation is made for each compiler in the test suite – so please be very explicit in these instructions.
+
+If there is anything non-standard in how to check the test results, document that as well.
 
 Baseline location(s)
-====================
+--------------------
 
-[For each test machine, give the location on disk in which baselines can be found for the above testing.]
+For each test machine, give the location on disk in which baselines can be found for the above testing.
 
 How to determine expected failures
-==================================
+----------------------------------
 
-[Describe how expected failures can be determined for any given tag.]
+Describe how expected failures can be determined for any given tag.
 
 Does full testing need to be run on each set of changes?
-========================================================
+--------------------------------------------------------
 
-[Does the full testing described above need to be run on each set of changes? Or is it common to combine multiple changes / PRs together and have a component SE run full testing on the batch of changes? If the latter, is there some minimum expected / recommended testing on the individual changes?]
+Does the full testing described above need to be run on each set of changes? Or is it common to combine multiple changes / PRs together and have a component SE run full testing on the batch of changes? If the latter, is there some minimum expected / recommended testing on the individual changes?
 
 Does a branch need to be up-to-date with the latest main branch before final testing?
-=====================================================================================
+-------------------------------------------------------------------------------------
 
-[State whether a feature branch needs to merge in the latest version of the main branch before running final testing. If so, there will typically be some process for tag ordering, so briefly describe that process.]
+State whether a feature branch needs to merge in the latest version of the main branch before running final testing. If so, there will typically be some process for tag ordering, so briefly describe that process.
 
 Rough estimate of test turnaround time and core-hour cost
-=========================================================
+---------------------------------------------------------
 
-[Give a very rough estimate of test turnaround time and core-hour cost, to help answer the question: if I run this test suite a number of times, am I going to burn through my allocation?]
+Give a very rough estimate of test turnaround time and core-hour cost, to help answer the question: if I run this test suite a number of times, am I going to burn through my allocation?
 
 Any other important notes about the testing process
-===================================================
+---------------------------------------------------
 
-[Add anything else that is important but not covered above.]
+Add anything else that is important but not covered above. Include any references to additional relevant documentation.
 
-Where to go for more information
-================================
+Where to find information on testing procedures for the component's externals
+-----------------------------------------------------------------------------
 
-[Provide URLs for additional documentation on this component's testing procedures.]
+For components that have their own externals (e.g., CTSM's FATES, or CAM's CARMA, CLUBB, PUMAS, etc.): provide links to any documentation on procedures for changing those externals.
+
+Components
+==========
+
+`CESM <https://github.com/ESCOMP/CESM>`_ integration testing (prealpha, prebeta)
+--------------------------------------------------------------------------------
+
+`CIME <https://github.com/ESMCI/cime>`_
+---------------------------------------
+
+`CMEPS <https://github.com/ESCOMP/CMEPS>`_
+------------------------------------------
+
+`CDEPS <https://github.com/ESCOMP/CDEPS>`_
+------------------------------------------
+
+`FMS <https://github.com/ESCOMP/FMS_interface>`_
+------------------------------------------------
+
+`CAM <https://github.com/ESCOMP/CAM>`_
+--------------------------------------
+
+`CTSM/CLM <https://github.com/ESCOMP/CTSM>`_
+--------------------------------------------
+
+`POP <https://github.com/ESCOMP/POP2-CESM>`_
+--------------------------------------------
+
+`MOM <https://github.com/ESCOMP/MOM_interface>`_
+------------------------------------------------
+
+`CICE5 <https://github.com/ESCOMP/CESM_CICE5>`_
+-----------------------------------------------
+
+`CISM <https://github.com/ESCOMP/CISM-wrapper>`_
+------------------------------------------------
+
+`MOSART <https://github.com/ESCOMP/MOSART>`_
+--------------------------------------------
+
+`RTM <https://github.com/ESCOMP/RTM>`_
+---------------------------------------
+
+`WW3 <https://github.com/ESCOMP/WW3-CESM>`_
+-------------------------------------------
