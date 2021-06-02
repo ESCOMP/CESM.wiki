@@ -16,63 +16,43 @@ Many components have different testing procedures that are run depending on what
 Information that should be included in each component's documentation
 =====================================================================
 
-Components can organize their documentation in whatever way they wish. However, they should aim to include at least the following information. Ideally, the documentation's organization will allow readers to quickly find these pieces of information. The goal is to make it relatively easy for CESM software engineers to run the testing for a different component when the need arises; needing to spend an hour reading through documentation defeats that goal.
+Components should aim to include at least the following information. Ideally, the documentation's organization will allow readers to quickly find these pieces of information. The goal is to make it relatively easy for CESM software engineers to run the testing for a different component when the need arises; needing to spend an hour reading through documentation defeats that goal.
 
 Brief summary of the testing, merging and tagging process
 ---------------------------------------------------------
 
-Give a very brief overview of the testing, merging and tagging process for this component. Some example questions to cover are:
+Give a brief overview of the testing, merging and tagging process for this component. Some questions to cover are:
 
 * Is it expected that an issue is opened for every planned change?
   
+* How should you checkout the code for testing? Does this component support a standalone checkout for testing, or does it need to be checked out in the context of CESM or some other "umbrella" repository? If the latter, describe how to determine a reasonable version of the umbrella repository to use for testing – and in particular, how to determine what versions will have baselines available for system tests of the component.
+
+* Does full testing need to be run on each set of changes? Or is it common to combine multiple changes / PRs together and have a component SE run full testing on the batch of changes? If the latter, is there some minimum expected / recommended testing on the individual changes?
+
+* Does a branch need to be up-to-date with the latest main branch before final testing? If so, there will typically be some process for tag ordering, so briefly describe that process.
+
 * Is there a ChangeLog entry for each merge to the main branch?
 
-How to checkout the code for testing
-------------------------------------
+* If this component has its own externals (e.g., CTSM's FATES, or CAM's CARMA, CLUBB, PUMAS, etc.): provide links to any documentation on procedures for changing those externals.
 
-Does this component support a standalone checkout for testing, or does it need to be checked out in the context of CESM or some other "umbrella" repository? If the latter, describe how to determine a reasonable version of the umbrella repository to use for testing – and in particular, how to determine what versions will have baselines available for system tests of the component.
-
-Test commands to run
---------------------
+How to run testing for this component
+-------------------------------------
 
 Give details of the *exact* test commands to run to achieve full system testing, and on what machine(s). This does not need to exhaustively cover all possible testing scenarios. Rather, it is meant to cover the typical cases – say, the common 90% of scenarios. The testing commands should be detailed enough that someone can essentially copy and paste the commands into a terminal (replacing some placeholder text, e.g., for the baseline tag name to be used for comparison). Different components have different procedures for how to kick off their test suites – for example, whether a separate ``create_test`` invocation is made for each compiler in the test suite – so please be very explicit in these instructions.
 
-If there is anything non-standard in how to check the test results, document that as well.
+These instructions should include:
 
-Baseline location(s)
---------------------
+* The exact test commands to run and on what machine(s)
 
-For each test machine, give the location on disk in which baselines can be found for the above testing.
+* Location of baseline directories for each test machine
 
-How to determine expected failures
-----------------------------------
+* If there is anything non-standard in how to check the test results, document that as well
 
-Describe how expected failures can be determined for any given tag.
+* How expected failures can be determined for any given tag
 
-Does full testing need to be run on each set of changes?
---------------------------------------------------------
+* Rough estimate of test turnaround time and core-hour cost
 
-Does the full testing described above need to be run on each set of changes? Or is it common to combine multiple changes / PRs together and have a component SE run full testing on the batch of changes? If the latter, is there some minimum expected / recommended testing on the individual changes?
-
-Does a branch need to be up-to-date with the latest main branch before final testing?
--------------------------------------------------------------------------------------
-
-State whether a feature branch needs to merge in the latest version of the main branch before running final testing. If so, there will typically be some process for tag ordering, so briefly describe that process.
-
-Rough estimate of test turnaround time and core-hour cost
----------------------------------------------------------
-
-Give a very rough estimate of test turnaround time and core-hour cost, to help answer the question: if I run this test suite a number of times, am I going to burn through my allocation?
-
-Any other important notes about the testing process
----------------------------------------------------
-
-Add anything else that is important but not covered above. Include any references to additional relevant documentation.
-
-Where to find information on testing procedures for the component's externals
------------------------------------------------------------------------------
-
-For components that have their own externals (e.g., CTSM's FATES, or CAM's CARMA, CLUBB, PUMAS, etc.): provide links to any documentation on procedures for changing those externals.
+* Any other important notes about the testing process, including references to additional relevant documentation
 
 Components
 ==========
@@ -97,6 +77,30 @@ Components
 
 `CTSM/CLM <https://github.com/ESCOMP/CTSM>`_
 --------------------------------------------
+
+CTSM: Brief summary of the testing, merging and tagging process
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+CTSM encourages collaborators to open issues early in their development process, though this is not strictly required.
+
+CTSM supports a standalone checkout for testing, and all baselines are generated using tags from this standalone checkout.
+
+In general, full system testing is required for every branch that changes Fortran source code (exceptions need to be approved by CTSM SEs). However, for small, bit-for-bit changes (or changes that only change a few diagnostic fields), we often combine multiple changes together and then a CTSM SE will run full testing on the batch of changes. In this case, we recommend running the ``clm_short`` test list on ``cheyenne``. (This can be done using ``create_test`` or the ``run_sys_tests`` wrapper described below. Baselines for this test list should exist for all tags, since it is a subset of the main ``aux_clm`` test list.)
+
+Branches need to be up-to-date with the latest ``master`` branch before running final testing for the merge back to ``master``. Tag ordering is discussed during weekly CTSM-software meetings and tracked via the "In progress - master" column in `this project board <https://github.com/ESCOMP/CTSM/projects/6>`_. However, we encourage running at least a few tests (e.g., those in the ``clm_short`` test list, or a small set of tests targeting your changes) earlier in the process.
+
+In general, each merge to master is tagged. A ChangeLog entry is required for each tag.
+
+For some additional details on this process, see the `checklist in the CTSM repository <https://github.com/ESCOMP/CTSM/blob/master/doc/README.CHECKLIST.master_tags>`_.
+
+For changes involving the FATES external, see `this wiki page <https://github.com/ESCOMP/CTSM/wiki/Protocols-on-updating-FATES-within-CTSM>`_.
+
+CTSM: How to run testing for this component
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+See the `"Notes for integrators" section of CTSM's System Testing Guide <https://github.com/ESCOMP/CTSM/wiki/System-Testing-Guide#notes-for-integrators>`_.
+
+Note that CTSM provides a ``run_sys_tests`` command that wraps ``create_test``; location of baseline directories, integration of expected failures, etc. are handled via this wrapper. More information about ``run_sys_tests`` can be found `here <https://github.com/ESCOMP/CTSM/wiki/System-Testing-Guide#running-test-suites-with-the-run-sys-tests-wrapper>`_. If you prefer to use ``create_test`` directly, you can first run ``run_sys_tests`` with the arguments ``--dry-run --verbose``: this will show you the ``create_test`` commands that would be run, without actually running them.
 
 `POP <https://github.com/ESCOMP/POP2-CESM>`_
 --------------------------------------------
