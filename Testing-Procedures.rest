@@ -85,7 +85,7 @@ CTSM encourages collaborators to open issues early in their development process,
 
 CTSM supports a standalone checkout for testing, and all baselines are generated using tags from this standalone checkout.
 
-In general, full system testing is required for every branch that changes Fortran source code (exceptions need to be approved by CTSM SEs). However, for small, bit-for-bit changes (or changes that only change a few diagnostic fields), we often combine multiple changes together and then a CTSM SE will run full testing on the batch of changes. In this case, we recommend running the ``clm_short`` test list on ``cheyenne``. (This can be done using ``create_test`` or the ``run_sys_tests`` wrapper described below. Baselines for this test list should exist for all tags, since it is a subset of the main ``aux_clm`` test list.)
+In general, full system testing is required for every branch that changes Fortran source code (exceptions need to be approved by CTSM SEs). However, for small, bit-for-bit changes (or changes that only change a few diagnostic fields), we often combine multiple changes together and then a CTSM SE will run full testing on the batch of changes. In this case, we recommend running the ``clm_short`` test list on ``cheyenne``, or some other small, targeted set of tests, for each individual branch. (This can be done using ``create_test`` or the ``run_sys_tests`` wrapper described below. Baselines for the ``clm_short`` test list should exist for all tags, since it is a subset of the main ``aux_clm`` test list.)
 
 Branches need to be up-to-date with the latest ``master`` branch before running final testing for the merge back to ``master``. Tag ordering is discussed during weekly CTSM-software meetings and tracked via the "In progress - master" column in `this project board <https://github.com/ESCOMP/CTSM/projects/6>`_. However, we encourage running at least a few tests (e.g., those in the ``clm_short`` test list, or a small set of tests targeting your changes) earlier in the process.
 
@@ -100,7 +100,7 @@ CTSM: How to run testing for this component
 
 See the `"Notes for integrators" section of CTSM's System Testing Guide <https://github.com/ESCOMP/CTSM/wiki/System-Testing-Guide#notes-for-integrators>`_.
 
-Note that CTSM provides a ``run_sys_tests`` command that wraps ``create_test``; location of baseline directories, integration of expected failures, etc. are handled via this wrapper. More information about ``run_sys_tests`` can be found `here <https://github.com/ESCOMP/CTSM/wiki/System-Testing-Guide#running-test-suites-with-the-run-sys-tests-wrapper>`_. If you prefer to use ``create_test`` directly, you can first run ``run_sys_tests`` with the arguments ``--dry-run --verbose``: this will show you the ``create_test`` commands that would be run, without actually running them.
+Note that CTSM provides a ``run_sys_tests`` command that wraps ``create_test``; location of baseline directories, integration of expected failures, etc. are handled via this wrapper. More information about ``run_sys_tests`` can be found `here <https://github.com/ESCOMP/CTSM/wiki/System-Testing-Guide#running-test-suites-with-the-run-sys-tests-wrapper>`_. If you prefer to use ``create_test`` directly, you can first run ``run_sys_tests`` with the arguments ``--dry-run --verbose``: this will show you the ``create_test`` commands that would be run without actually running them.
 
 `POP <https://github.com/ESCOMP/POP2-CESM>`_
 --------------------------------------------
