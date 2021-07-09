@@ -1,5 +1,12 @@
 Currently the CESM interface to SmartSim is on a branch and the SmartSim interface only works on casper.
 
+First you need to install the SmartSim tool, you should only need to do this once, from a casper login:
+1. ncar_pylib -c  20201220 /glade/work/$USER/casper_npl_clone
+1. ncar_pylib casper_npl_clone
+1. pip install --no-cache-dir smartsim
+
+After you have completed the above steps once you just need to repeat step 2 each time you login.
+
 1. git clone https://github.com/jedwards4b/cesm -b jedwards/smartsim cesm2_3.smartsim
 1. cd cesm2_3.smartsim/cime/scripts
 1. create the case 
