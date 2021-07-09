@@ -16,6 +16,11 @@ Run the case after the above changes. A `result` directory should appear in `RUN
 **Note:** You can add options to the above amplxe-cl command to customize the generated reports. To get the full list of options:
 ```$ amplxe-cl -help collect```
 
+
+-----
+
+A comprehensive Intel VTune documentation: https://software.intel.com/content/www/us/en/develop/tools/oneapi/components/vtune-profiler.html#gs.4kxg06
+
 **Note 2:** Normally, one should be able to control the PEs that are being profiled via the options like `-cpu-mask` and `-target-pid`, but these may not work on cheyenne, possibly because Vtune doesn't like the default MPI library, `mpt`, on cheyenne. A workaround is to set the `ROOTPE` of the target component(s) to `0`, and assign all other components to a different PE group. (Note: Edit this wiki accordingly if you have successfully used the -cpu-mask or -target-pid options on cheyenne.)
 
 ## 2. Analyzing the report
