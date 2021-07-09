@@ -1,19 +1,28 @@
 Currently the CESM interface to SmartSim is on a branch and the SmartSim interface only works on casper.
 
 First you need to install the SmartSim tool, you should only need to do this once, from a casper login:
+1. module purge
+1. module load python/3.7.9 gnu/9.1.0 ncarenv ncarcompilers cmake
 1. ncar_pylib -c  20201220 /glade/work/$USER/casper_npl_clone
 1. ncar_pylib casper_npl_clone
 1. pip install --no-cache-dir smartsim
-1. smart --device cpu
+1. smart --device cpu (this step requires gnu make >- 4.0, my build is in /glade/work/jedwards/make-4.3/bin)
 
-After you have completed the above steps once you just need to repeat step 2 each time you login.
+Then you need the SmartRedis library
+1. pip install --no-cache-dir smartredis
+1. git clone git@github.com:jedwards4b/SmartRedis.git SmartRedis
+1. pip install --no-cache-dir cmake
+1. cd SmartRedis
+1. make lib LIBRARY_PATH=`pwd`/install/lib
+1. export REDIS_HOME=`pwd`
+
+After you have completed the above steps once you just need to repeat step 4 each time you login.
 
 1. git clone https://github.com/jedwards4b/cesm -b jedwards/smartsim cesm2_3.smartsim
 1. cd cesm2_3.smartsim/cime/scripts
 1. create the case 
 1. cd casedir
 1. ./xmlchange USE_SMARTSIM=TRUE
-1. export REDIS_HOME=/glade/work/jedwards/sandboxes/SmartSim/SmartRedis
 
 The call to initialize smartredis is in components/cmeps/driver/cime/esmApp.F90 and the client variable is sr_client 
 the client is available in any component by adding the line
