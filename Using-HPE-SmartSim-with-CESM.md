@@ -4,6 +4,7 @@ First you need to install the SmartSim tool, you should only need to do this onc
 1. ncar_pylib -c  20201220 /glade/work/$USER/casper_npl_clone
 1. ncar_pylib casper_npl_clone
 1. pip install --no-cache-dir smartsim
+1. smart --device cpu
 
 After you have completed the above steps once you just need to repeat step 2 each time you login.
 
