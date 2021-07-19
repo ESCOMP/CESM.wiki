@@ -1,4 +1,4 @@
-Currently the CESM interface to SmartSim is on a branch and the SmartSim interface only works on casper.
+Currently the CESM interface to [SmartSim](https://github.com/CrayLabs/SmartSim) is on a branch and the SmartSim interface only works on casper.
 
 First you need to install the SmartSim tool, you should only need to do this once, from a casper login:
 1. module purge
