@@ -20,7 +20,7 @@ After you have completed the above steps once you just need to repeat step 4 eac
 
 1. git clone https://github.com/jedwards4b/cesm -b jedwards/smartsim cesm2_3.smartsim
 1. cd cesm2_3.smartsim/cime/scripts
-1. create the case 
+1. create the case  **you must specify the nuopc interface with --driver=nuopc **
 1. cd casedir
 1. ./xmlchange USE_SMARTSIM=TRUE
 
@@ -28,5 +28,9 @@ The call to initialize smartredis is in components/cmeps/driver/cime/esmApp.F90 
 the client is available in any component by adding the line
 `use esm_utils_mod, only: sr_client`
 
-Coming soon - how to submit a job and attach to the SmartSim database. 
+Once you have completed the build step and you are ready to submit a job:
+
+1. export CESM_ROOT=/path/to/src/cesm2_3.smartsim
+1. $CESM_ROOT/cime/tools/smartsim/launch.py (--help for options)
+1. This will start the database and your case or cases.
 
