@@ -34,3 +34,11 @@ Once you have completed the build step and you are ready to submit a job:
 1. $CESM_ROOT/cime/tools/smartsim/launch.py (--help for options)
 1. This will start the database and your case or cases.
 
+Tests using the cime testing infrastructure are available on casper with the intel and gnu compilers.  For example:
+
+1. export CESM_ROOT=/path/to/src/cesm2_3.smartsim
+1. cd $CESM_ROOT/cime/scripts
+1. ./create_test SMS_Vnuopc.f19_g17.X.casper_intel.drv-smartsim
+
+This tests a simple put get interaction with the database from the xatm component.  
+Further information on cime testing can be found [here](https://esmci.github.io/cime/versions/master/html/users_guide/testing.html). 
