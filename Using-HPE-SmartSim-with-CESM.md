@@ -2,7 +2,7 @@ Currently the CESM interface to [SmartSim](https://github.com/CrayLabs/SmartSim)
 
 First you need to install the SmartSim tool, you should only need to do this once, from a casper (cheyenne) login:
 1. module purge
-1. module load python/3.7.9 gnu/9.1.0 ncarenv ncarcompilers cmake
+1. module load python/3.7.9 gnu/9.1.0 ncarenv ncarcompilers cmake git cuda cudnn
 1. ncar_pylib -c  20201220 /glade/work/$USER/casper_npl_clone  (cheyenne_npl_clone)
 1. ncar_pylib casper_npl_clone (cheyenne_npl_clone)
 1. pip install --no-cache-dir smartsim
@@ -12,7 +12,7 @@ After you have completed the above steps once you just need to repeat step 4 eac
 
 1. git clone https://github.com/jedwards4b/cesm -b jedwards/smartsim cesm2_3.smartsim
 1. cd cesm2_3.smartsim/cime/scripts
-1. create the case  **you must specify the nuopc interface with --driver=nuopc **
+1. create the case  **you must specify the nuopc interface with --driver=nuopc (this is now the default so no need to add driver option)**
 1. cd casedir
 1. ./xmlchange USE_SMARTSIM=TRUE
 
