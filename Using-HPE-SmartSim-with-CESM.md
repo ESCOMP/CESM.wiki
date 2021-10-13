@@ -12,7 +12,7 @@ After you have completed the above steps once you just need to repeat step 4 eac
 
 1. git clone https://github.com/jedwards4b/cesm -b jedwards/smartsim cesm2_3.smartsim
 1. cd cesm2_3.smartsim/cime/scripts
-1. create the case  **you must specify the nuopc interface with --driver=nuopc (this is now the default so no need to add driver option)**
+1. create the case  **you must specify the openmpi comm library with --mpilib openmpi**
 1. cd casedir
 1. ./xmlchange USE_SMARTSIM=TRUE
 
