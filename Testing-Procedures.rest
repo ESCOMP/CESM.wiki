@@ -75,6 +75,16 @@ Components
 `CAM <https://github.com/ESCOMP/CAM>`_
 --------------------------------------
 
+CAM: Requesting changes to be incorporated into CAM repository
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The process for requesting changes to be incorporated into the CAM code can be found at <https://github.com/ESCOMP/CAM/wiki/CAM-Development-Workflow-in-GitHub#how-to-submit-code-changes-to-be-included-in-escompcam>
+
+CAM: Testing procedures
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The specific testing procedures are at <https://github.com/ESCOMP/CAM/wiki/CAM-SE-Workflows#run-cam-tests>
+
 `CTSM/CLM <https://github.com/ESCOMP/CTSM>`_
 --------------------------------------------
 
