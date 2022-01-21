@@ -63,11 +63,19 @@ Components
 `CIME <https://github.com/ESMCI/cime>`_
 ---------------------------------------
 
+Run ``scripts_regression_tests`` on your branch. To do this, you need to checkout the externals that CIME needs by running ``checkout_externals`` from the top level of your CIME clone. (Note that ``manage_externals/checkout_externals`` does NOT come bundled with CIME: You will need to have a copy of ``checkout_externals`` available to you that you can use for this, e.g., via cloning `the manage_externals repository <https://github.com/esmci/manage_externals>`_.)
+
+See CIME's documentation in the `CIME User's Guide <https://esmci.github.io/cime/versions/master/html/users_guide/testing.html#cime-s-scripts-regression-tests>`_ and in the `CIME wiki <https://github.com/ESMCI/cime/wiki/Testing>`_ for more details.
+
 `CMEPS <https://github.com/ESCOMP/CMEPS>`_
 ------------------------------------------
 
+The typical CMEPS testing process is to run full CESM prealpha testing on cheyenne. Check out your CMEPS branch in the context of the latest CESM prealpha tag and run prealpha testing with comparisons against the relevant prealpha baselines. 
+
 `CDEPS <https://github.com/ESCOMP/CDEPS>`_
 ------------------------------------------
+
+The typical CDEPS testing process is to run full CESM prealpha testing on cheyenne. Check out your CDEPS branch in the context of the latest CESM prealpha tag and run prealpha testing with comparisons against the relevant prealpha baselines. 
 
 `FMS <https://github.com/ESCOMP/FMS_interface>`_
 ------------------------------------------------
