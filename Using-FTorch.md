@@ -1,15 +1,18 @@
-Using FTorch in CESM3: Quick Start
+# Using FTorch in CESM3: Quick Start
 
-Goal: Call a PyTorch model from CESM3 components via the FTorch_cesm_interface wrapper.
+##Goal: Call a PyTorch model from CESM3 components via the FTorch_cesm_interface wrapper.
+
 1) Enable FTorch in your case
 
 ./xmlchange USE_FTORCH=TRUE
 
 (Run in your case directory after create_newcase.)
-2) Use the CESM interface module in Fortran
 
+2) Use the CESM interface module in Fortran
+```
 ! In your CESM component code
 use FTorch_cesm_interface
+```
 
 3) What the interface currently supports
 
@@ -27,6 +30,7 @@ use FTorch_cesm_interface
 
 4) Minimal usage pattern (pseudocode)
 
+```
 ! PSEUDOCODE – see module for exact signatures
 use FTorch_cesm_interface, only: torch_kCPU, torch_tensor, torch_model, &
                                  torch_tensor_from_array, torch_model_load, &
@@ -49,6 +53,7 @@ x = torch_tensor_from_array(state_array, shape=(/ n /))
 call torch_model_forward(mdl, x, y)
 
 ! Map y back to CESM fields …
+```
 
 5) Need more FTorch features?
 
