@@ -1,20 +1,20 @@
 # Using FTorch in CESM3: Quick Start
 
-##Goal: Call a PyTorch model from CESM3 components via the FTorch_cesm_interface wrapper.
+## Goal: Call a PyTorch model from CESM3 components via the FTorch_cesm_interface wrapper.
 
-1) Enable FTorch in your case
-
+### Enable FTorch in your case
+```
 ./xmlchange USE_FTORCH=TRUE
-
+```
 (Run in your case directory after create_newcase.)
 
-2) Use the CESM interface module in Fortran
+### Use the CESM interface module in Fortran
 ```
 ! In your CESM component code
 use FTorch_cesm_interface
 ```
 
-3) What the interface currently supports
+### What the interface currently supports
 
     torch_kCPU — device kind constant (CPU)
 
@@ -28,7 +28,7 @@ use FTorch_cesm_interface
 
     torch_model_forward — run inference (forward pass)
 
-4) Minimal usage pattern (pseudocode)
+### Minimal usage pattern (pseudocode)
 
 ```
 ! PSEUDOCODE – see module for exact signatures
@@ -55,6 +55,6 @@ call torch_model_forward(mdl, x, y)
 ! Map y back to CESM fields …
 ```
 
-5) Need more FTorch features?
+### Need more FTorch features?
 
 If you require FTorch capabilities beyond the list above, add them to FTorch_cesm_interface following the examples in that module—or coordinate with Jim (jedwards@ucar.edu) to integrate them.
